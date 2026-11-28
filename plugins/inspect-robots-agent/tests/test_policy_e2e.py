@@ -65,11 +65,11 @@ from inspect_robots_agent.policy import (
 _MOVE_TOOL_NAMES = frozenset({"move_joints", "move_to", "move_by"})
 _DEFAULT_MOVE_NOTE = "The target is ahead, so I chose this motion to move toward it."
 _NOTE_CONTRACT = (
-    "Every move tool call must include a `note`: in one or two sentences, say what you observe "
-    "in the current observation and why you chose this motion. The user is watching these notes "
-    "to see what you see and what you decide, so write them for a human reader."
+    "Every move tool call must include a `note`. In one or two short sentences, "
+    "describe the relevant visible scene or measured robot state and the intended "
+    "effect of this motion. Write this as a brief update for the robot operator."
 )
-_NOTE_ERROR = "note is required: describe what you observe and why you chose this motion"
+_NOTE_ERROR = "note is required: describe the observation and intended motion"
 _PRIOR_LEARNINGS_FRAME = (
     "\n\nNotes from a previous attempt at tasks like this one. They may "
     "be wrong or stale; the current observation always wins:\n"
@@ -1959,7 +1959,7 @@ def test_immediate_capture_validation_errors_increment_failures() -> None:
     assert len(script.requests) == 3
     assert [
         message["content"] for message in policy._messages if message.get("role") == "tool"
-    ] == ["note is required: describe what you observe and why you chose this capture"] * 3
+    ] == ["note is required: name the object, area, or robot state to inspect"] * 3
 
 
 def test_imageless_capture_is_rejected_without_ending_the_trial() -> None:

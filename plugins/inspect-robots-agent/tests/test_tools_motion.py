@@ -30,7 +30,7 @@ _ARM_LABELS = tuple(
     for part in (*[f"j{i}" for i in range(6)], "gripper")
 )
 _DEFAULT_MOVE_NOTE = "The robot state is visible, so I chose this motion to make progress."
-_NOTE_ERROR = "note is required: describe what you observe and why you chose this motion"
+_NOTE_ERROR = "note is required: describe the observation and intended motion"
 
 
 def _bimanual_space() -> Box:
@@ -608,10 +608,9 @@ def test_schemas_match_control_mode_and_remove_duration() -> None:
     assert absolute_parameters[0]["properties"]["note"] == {
         "type": "string",
         "description": (
-            "What you observe right now in the observation (images, if any, and state), and why "
-            "you chose this motion. The user reads these notes live and in the saved transcript "
-            "to follow what you see and what you decide. Write for them, in one or two plain "
-            "sentences."
+            "Brief operator update. Describe the relevant visible scene or measured "
+            "robot state and the intended effect of this motion, "
+            "in one or two short sentences."
         ),
     }
     assert "note" not in absolute_parameters[1]["properties"]

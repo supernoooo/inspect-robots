@@ -32,6 +32,9 @@ All notable changes to this project are documented here. The format is based on
 
 ### Fixed
 
+- LLM agent motion notes now describe observations and intended motion effects.
+  Camera notes describe what to inspect, with matching validation messages.
+
 - **Core:** `eval_set()` now preserves completed task logs when a later task
   raises, reports the failure as an in-memory error log, and continues with
   the remaining tasks. A `SafetyAbort` or `EmbodimentFault` that escapes

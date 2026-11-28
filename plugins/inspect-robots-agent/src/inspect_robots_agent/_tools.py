@@ -231,11 +231,9 @@ class Toolset:
                         "note": {
                             "type": "string",
                             "description": (
-                                "What you observe right now in the observation (images, if any, "
-                                "and state), and why you chose this motion. The user reads these "
-                                "notes live and in the saved transcript to follow what you see "
-                                "and what you decide. Write for them, in one or two plain "
-                                "sentences."
+                                "Brief operator update. Describe the relevant visible scene or "
+                                "measured robot state and the intended effect of this motion, "
+                                "in one or two short sentences."
                             ),
                         },
                         **({"steps": {
@@ -316,10 +314,8 @@ class Toolset:
                                 "note": {
                                     "type": "string",
                                     "description": (
-                                        "What you need to inspect and why seeing a camera "
-                                        "frame is necessary before the next decision. The "
-                                        "user reads these notes live and in the saved "
-                                        "transcript."
+                                        "Brief operator update naming the object, area, or robot "
+                                        "state to inspect in the requested camera image."
                                     ),
                                 },
                             },
@@ -404,7 +400,7 @@ class Toolset:
         call_note = arguments.get("note")
         if not isinstance(call_note, str) or not call_note.strip():
             return ToolResult(
-                error="note is required: describe what you observe and why you chose this capture"
+                error="note is required: name the object, area, or robot state to inspect"
             )
 
         requested = arguments.get("cameras")
@@ -541,7 +537,7 @@ class Toolset:
         call_note = arguments.get("note")
         if not isinstance(call_note, str) or not call_note.strip():
             return ToolResult(
-                error=("note is required: describe what you observe and why you chose this motion")
+                error=("note is required: describe the observation and intended motion")
             )
 
         values_key = "targets" if self._absolute else "deltas"
