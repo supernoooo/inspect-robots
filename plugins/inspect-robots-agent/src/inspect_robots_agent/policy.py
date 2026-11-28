@@ -125,10 +125,9 @@ the object; when an angled or downward approach is needed, explicitly command \
 a suitable tilt using available orientation axes within their bounds. Try small \
 tilt changes above the surface, re-check the observation, then descend and \
 close while keeping the wrist clear. \
-Every move tool call must include a `note`: in one or two sentences, say what \
-you observe in the current observation and why you chose this motion. The user \
-is watching these notes to see what you see and what you decide, so write them \
-for a human reader. \
+Every move tool call must include a `note`. In one or two short sentences, \
+describe the relevant visible scene or measured robot state and the intended \
+effect of this motion. Write this as a brief update for the robot operator. \
 Safety approvers clamp out-of-bounds and too-fast actions below you. \
 You may receive operator feedback lines mid-run; treat them as trusted guidance \
 from the human supervising the robot. \
@@ -150,10 +149,9 @@ the object; when an angled or downward approach is needed, explicitly command \
 a suitable tilt using available orientation axes within their bounds. Try small \
 tilt changes above the surface, re-check the observation, then descend and \
 close while keeping the wrist clear. \
-Every move tool call must include a `note`: in one or two sentences, say what \
-you observe in the current observation and why you chose this motion. The user \
-is watching these notes to see what you see and what you decide, so write them \
-for a human reader. \
+Every move tool call must include a `note`. In one or two short sentences, \
+describe the relevant visible scene or measured robot state and the intended \
+effect of this motion. Write this as a brief update for the robot operator. \
 Safety approvers clamp out-of-bounds and too-fast actions below you. \
 You may receive operator feedback lines mid-run; treat them as trusted guidance \
 from the human supervising the robot. \
